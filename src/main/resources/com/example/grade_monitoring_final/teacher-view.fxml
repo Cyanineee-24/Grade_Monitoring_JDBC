@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="458.0" prefWidth="601.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.grade_monitoring_final.TeacherViewController">
+   <children>
+      <Label fx:id="labelLastName" layoutX="252.0" layoutY="57.0" text="Name" />
+      <Label fx:id="labelFirstName" layoutX="300.0" layoutY="57.0" text="Name" />
+      <Label layoutX="189.0" layoutY="74.0" text="Course Handled:" />
+      <Label fx:id="labelCourseName" layoutX="300.0" layoutY="74.0" text="Course" />
+      <Label layoutX="145.0" layoutY="91.0" text="Course Code" />
+      <Label layoutX="242.0" layoutY="91.0" text="Course Name" />
+      <Label layoutX="352.0" layoutY="91.0" text="Grade" />
+      <ListView fx:id="lvDisplay" layoutY="131.0" onMouseClicked="#onSelect" prefHeight="200.0" prefWidth="601.0" />
+      <Button fx:id="buttonSaveGrade" layoutX="346.0" layoutY="353.0" mnemonicParsing="false" onAction="#onSave" text="Save Grade" />
+      <Button fx:id="buttonSaveAll" layoutX="355.0" layoutY="401.0" mnemonicParsing="false" onAction="#onSaveAll" text="Save All" />
+      <Button fx:id="buttonGoBack" layoutX="287.0" layoutY="401.0" mnemonicParsing="false" onAction="#onGoBack" text="Go Back" />
+      <Button fx:id="buttonLogOut" layoutX="212.0" layoutY="401.0" mnemonicParsing="false" onAction="#onLogOut" text="Logout" />
+      <TextField fx:id="textfieldEditGrade" layoutX="177.0" layoutY="353.0" />
+   </children>
+</AnchorPane>
