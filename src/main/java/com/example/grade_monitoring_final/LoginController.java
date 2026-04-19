@@ -5,6 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
+import java.io.*;
 import java.sql.*;
 
 import static com.example.grade_monitoring_final.MainApp.USERS;
@@ -22,6 +23,36 @@ public class LoginController {
     private StudentViewController studentViewController;
     private TeacherViewPreController teacherViewPreController;
 
+    public void saveUserSession(User user){
+       try( FileOutputStream fileOut = new FileOutputStream("session.ser");
+            ObjectOutputStream objectOut = new ObjectOutputStream(fileOut)) {
+
+           objectOut.writeObject(user);
+           System.out.println("User session saved locally to session.ser");
+       } catch (FileNotFoundException e) {
+           throw new RuntimeException(e);
+       } catch (IOException e) {
+           throw new RuntimeException(e);
+       } ;
+    }
+
+    public void loadUserSession(){
+        try(FileInputStream fileIn= new FileInputStream("session.ser");
+            ObjectInputStream objIn = new ObjectInputStream(fileIn)) {
+
+            User saveduser = (User) objIn.readObject();
+            if(saveduser == null) return;
+            textfieldUsername.setText(saveduser.username);
+
+            System.out.println("Loaded Previous session for: " + saveduser.username);
+        } catch (FileNotFoundException e) {
+            System.out.println("Failed to load session: File not created yet!");
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        } catch (ClassNotFoundException e) {
+            System.out.println("Failed to load session, class not Found! " + e.getMessage());
+        }
+    }
     public void initialize(){
         String URL = "jdbc:mysql://localhost:3306/csit228prefinalf2";
         String USERNAME = "root";
@@ -49,6 +80,7 @@ public class LoginController {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+        loadUserSession();
     }
 
     public void onLogin(){
@@ -67,6 +99,8 @@ public class LoginController {
                 break;
             }
         }
+        if(gotUser!=null)
+            saveUserSession(gotUser);
 
         if(match){
             switch (gotUser.type) {
